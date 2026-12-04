@@ -20,3 +20,11 @@
 教材の出典、検証結果、未確認事項は [実装・テスト報告](実装・テスト報告.md) を参照してください。
 
 普通話の録音「Zh-shān.ogg」は、Wei Gao、Vion Nicolas（The Shtooka Project）の録音を無改変で収録しています。 [録音の出典](https://commons.wikimedia.org/wiki/File:Zh-sh%C4%81n.ogg) · [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/)
+
+## 1メートルのものがたり
+
+地域ごとに異なる単位や太閤検地から、地球・原器・光を使ったメートルの歴史までをたどる算数教材です。生成画像と操作できる比較図を収録しています。
+
+[教材を開く](https://yggdrasilw-spec.github.io/kamishibai/metric_history.html) · [HTMLファイル](metric_history.html)
+
+HTMLを保存すると、画像を含めてオフラインで使えます。
