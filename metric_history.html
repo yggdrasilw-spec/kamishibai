@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="地球、金属の原器、光の波、光の速さ。メートルの歴史を操作しながら学ぶ教材。">
+  <meta name="description" content="地球、金属の原器、光の波、光の速さ。メートルの歴史を横長の紙芝居で学ぶ教材。">
   <title>1メートルのものがたり｜メートル法の歴史</title>
   <style>
     :root { color-scheme: light; --ink:#172e48; --muted:#476176; --paper:#f5f8fa; --white:#fff; --line:#c5d8e2; --navy:#102d48; --accent:#07665e; --mint:#8af1d0; --gold:#fbd180; }
@@ -60,7 +60,6 @@
     details { border:1px solid var(--line); border-radius:9px; padding:.4rem .7rem; background:white; }
     summary { cursor:pointer; min-height:32px; font-weight:750; }
     .archive { display:grid; gap:10px; margin-top:14px; }
-    #teacher-tools { margin-top:14px; text-align:right; }
     .archive details p + p { margin-top:.5rem; }
     .archive ul { padding-inline-start:1.35rem; margin:.4rem 0; }
     .quiz { display:grid; gap:.55rem; padding-block:.4rem; }
@@ -73,7 +72,7 @@
     .exhibit [data-demo="true"] .pulse { animation:pulse 1.6s linear both; }
     .exhibit [data-demo="true"] .light-line { animation:trace 1.6s linear both; }
     .exhibit [data-demo="true"] .measurement-result { animation:appear .3s var(--reveal-delay,1.6s) ease-out both; }
-    .wave-highlight { stroke-dasharray:1; animation:trace .34s var(--reveal-delay) ease-out both; }
+    .wave-highlight { stroke-dasharray:1; stroke-dashoffset:1; animation:trace .34s var(--reveal-delay) ease-out both; }
     .common-rod { transform-box:fill-box; transform-origin:left center; animation:align-rods 1s cubic-bezier(.22,.78,.26,1) both; }
     .common-ruler { animation:appear .44s ease-out both; }
     .comparison-guide { stroke-dasharray:1; stroke-dashoffset:1; animation:trace .65s .38s ease-out both; }
@@ -101,8 +100,102 @@
       .exhibit [data-demo="true"] .pulse { animation:none; transform:translateX(432px); }
       .exhibit [data-demo="true"] .travel-point { animation:none; offset-distance:100%; }
       .measurement-result, .wave-highlight, .common-rod, .common-ruler { animation:none!important; }
-      .comparison-guide { animation:none; stroke-dashoffset:0; }
+      .comparison-guide,.wave-highlight { animation:none; stroke-dashoffset:0; }
     }
+
+    .masthead { padding:13px 0; }
+    .masthead h1 { font-size:clamp(1.35rem,3vw,2rem); }
+    .masthead .lead { margin-top:.15rem; font-size:.9rem; }
+    .inner { width:min(1440px, calc(100% - clamp(16px,4vw,48px))); }
+    .presentation { background:#102d48; border-radius:15px; color:#fff; overflow:hidden; box-shadow:0 12px 32px #102d482b; }
+    .presentation:fullscreen { display:grid; align-content:center; padding:clamp(6px,2vh,24px) clamp(8px,3vw,36px); border-radius:0; overflow:auto; }
+    .exhibit { border:0; border-radius:0; background:#102d48; color:#fff; box-shadow:none; }
+    .slide {
+      --visual-height:min(36vw,49vh,max(160px,calc(100dvh - 315px)),510px);
+      display:grid; grid-template-areas:"heading" "work" "caption";
+    }
+    .exhibit-head { grid-area:heading; border:0; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.8rem; padding:.5rem 1rem; }
+    .exhibit-head .year { color:#a2e5da; }
+    .exhibit h2 { font-size:clamp(1.25rem,3vw,2.35rem); }
+    .work {
+      grid-area:work; grid-template-rows:auto; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      grid-template-areas:"image interpret"; align-items:center; gap:clamp(8px,1.5vw,24px);
+      min-height:var(--visual-height); padding:0 clamp(8px,1.5vw,24px);
+    }
+    .photo-panel { align-self:center; }
+    .photo-panel .photo { width:min(100%, calc(var(--visual-height) * 1.5)); margin-inline:auto; border-radius:10px; }
+    .photo-heading { font-size:clamp(.85rem,1.62vw,1.48rem); }
+    .photo-kind { font-size:.68rem; }
+    .interpret { padding:0; align-self:stretch; align-content:center; gap:.35rem; }
+    .graphic svg { max-height:calc(var(--visual-height) - 24px); }
+    .graphic figcaption { font-size:.72rem; }
+    .scene-action { min-height:36px; padding:.18rem .7rem; font-size:.85rem; }
+    .slide-caption { grid-area:caption; display:grid; align-items:center; margin:6px 0 0; padding:.46rem 1rem .58rem; background:#0b253b; font-size:clamp(.9rem,1.9vw,1.27rem); line-height:1.42; }
+    .slide-caption p { grid-area:1/1; min-height:2.84em; align-content:center; }
+    .slide-caption .answer { opacity:0; transform:translateY(6px); }
+    .slide-caption .question { transition:opacity .3s ease,transform .3s ease; }
+    .slide.is-resolved .question { opacity:0; transform:translateY(-6px); }
+    .slide.is-resolved .answer { animation:caption-in .45s ease-out both; }
+    .slide.is-paused .work *, .slide.is-paused .slide-caption * { animation-play-state:paused!important; }
+    .exhibit [data-demo="false"] .measurement-result { opacity:0; }
+    .graphic [data-demo] { display:grid; }
+    .graphic [data-demo] > svg { grid-area:1/1; }
+    .wave-highlight.is-drawn { animation:none; stroke-dashoffset:0; }
+    .wave-measure { animation:caption-in .3s ease-out both; }
+    .mass-step { opacity:0; }
+    [data-demo="true"] .mass-step { animation:caption-in .62s var(--delay,0s) ease-out both; }
+    .comparison-label { animation:appear .42s .78s ease-out both; }
+    .scene-card { transform-box:fill-box; animation:caption-in .55s var(--delay,0s) ease-out both; }
+    .transport { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:.35rem clamp(8px,1.5vw,24px) .55rem; background:#0b253b; }
+    .transport button { min-height:36px; padding:.25rem .66rem; color:#fff; background:#173c54; border-color:#4d748b; line-height:1.25; font-size:.9rem; }
+    .transport button:hover:not(:disabled) { background:#245670; }
+    .transport .primary { background:#07665e; border-color:#4ba593; }
+    .transport .primary:hover:not(:disabled) { background:#08766b; }
+    .transport progress { flex:1 1 45px; min-width:34px; height:5px; appearance:none; border:0; border-radius:5px; overflow:hidden; background:#35576a; color:#8af1d0; }
+    .transport progress::-webkit-progress-bar { background:#35576a; }
+    .transport progress::-webkit-progress-value { background:#8af1d0; }
+    .transport progress::-moz-progress-bar { background:#8af1d0; }
+    .count { font-variant-numeric:tabular-nums; font-size:.82rem; white-space:nowrap; }
+    .presentation button { transition:background-color .2s, border-color .2s, transform .19s, opacity .2s; }
+    .presentation button:active:not(:disabled) { transform:scale(.94); }
+    .presentation :focus-visible { outline:2px solid #fbd180; outline-offset:2px; }
+    .scene-menu { border:0; margin-top:10px; }
+    .timeline { margin:6px 0 3px; grid-template-columns:repeat(5,minmax(0,1fr)); }
+    .reading { display:grid; gap:.5rem; }
+    .reading .photo-support { display:flex; padding:0; }
+    .reading .photo { width:min(220px,48%); }
+    @keyframes caption-in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+    @media (orientation:landscape) and (max-height:480px) {
+      main { padding-top:4px; }
+      .slide { --visual-height:min(36vw,35vh,max(90px,calc(100dvh - 250px))); }
+      .exhibit-head { padding:.35rem .7rem; }
+      .exhibit h2 { font-size:clamp(1.05rem,2.8vw,1.65rem); }
+      .slide-caption { padding:.35rem .7rem; font-size:.94rem; }
+      .transport { padding-block:.25rem; }
+      .masthead { padding:4px 0; }
+      .masthead .inner { display:flex; align-items:center; }
+      .masthead .lead { display:none; }
+      .masthead button { min-height:30px; padding:.12rem .55rem; }
+    }
+    @media (orientation:portrait), (max-width:570px) {
+      .slide { --visual-height:min(61vw,360px); }
+      .work { grid-template-columns:1fr; grid-template-areas:"image" "interpret"; }
+      .interpret { padding-top:0; }
+      .photo-panel .photo { width:100%; }
+      .transport button { min-height:42px; }
+      .timeline { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .timeline li { grid-column:auto; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .slide-caption .question,.presentation button { transition:none; }
+      .slide.is-resolved .answer,.comparison-label,.scene-card,[data-demo="true"] .mass-step { animation:none; opacity:1; transform:none; }
+    }
+
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .scene-action:not(:disabled):hover { color:#102d48; }
+    .timeline button[aria-current="step"] { background:#07665e; color:white; }
+    .timeline button[aria-current="step"] .year { color:inherit; }
+    #teacher-tools { margin-top:14px; text-align:right; }
   </style>
 </head>
 <body>
@@ -111,9 +204,20 @@
     <button class="rubies" id="ruby-switch" type="button" aria-pressed="true" hidden>ふりがな</button></div>
   </header>
   <main class="inner">
-    <nav aria-label="メートルの歴史" id="timeline" hidden><ol class="timeline"></ol></nav>
-    <article class="exhibit" id="exhibit" aria-labelledby="scene-title"><div class="exhibit-head"><h2 id="scene-title">メートル法の歴史</h2><p>この教材は JavaScript を使います。HTML ファイルをブラウザで開くと操作できます。</p></div></article>
+    <section class="presentation" id="presentation" aria-label="1メートルのものがたりの紙芝居">
+      <article class="exhibit" id="exhibit" aria-labelledby="scene-title"><header class="exhibit-head"><h2 id="scene-title">メートル法の歴史</h2><p>HTML ファイルを JavaScript が使えるブラウザで開くと、紙芝居を見られます。</p></header></article>
+      <div class="transport" id="transport" role="group" aria-label="紙芝居の操作" hidden>
+        <button type="button" data-action="previous">← 前へ</button>
+        <button type="button" class="primary" data-action="autoplay">▶ 自動再生</button>
+        <button type="button" data-action="next">次へ →</button>
+        <progress id="scene-progress" max="1" value="0" aria-label="この場面の再生位置"></progress>
+        <span class="count" id="slide-count"></span>
+        <button type="button" data-action="fullscreen" hidden>⛶ 全画面</button>
+      </div>
+    </section>
+    <details class="scene-menu" id="timeline" hidden><summary>場面を選ぶ</summary><nav aria-label="紙芝居の場面"><ol class="timeline"></ol></nav></details>
     <div class="archive">
+      <details><summary>この場面のくわしい解説</summary><div class="reading" id="slide-reading"></div></details>
       <details><summary>年表を おさらいする</summary><ul>
         <li>メートル法の前　国や地域ごとに様々な基準を使う。日本では16世紀の終わりに、太閤検地で田畑を測る基準をそろえる取り組みがあった。</li>
         <li>1790年代　地球の北極から赤道までの、地表にそった長さをもとに考える。1799年、フランスで白金製の原器が基準になる。</li>
@@ -136,7 +240,7 @@
       </ul></details>
     </div>
     <footer id="teacher-tools">
-<span data-edu-feedback="metric-history" data-edu-title="1メートルのものがたり" data-edu-version="20261205-1"></span>
+<span data-edu-feedback="metric-history" data-edu-title="1メートルのものがたり" data-edu-version="20261205-2"></span>
 </footer>
   </main>
   <script>
@@ -171,23 +275,6 @@
         <figcaption class="photo-caption"><span class="photo-kind">生成画像による再現</span><strong class="photo-heading">${caption}</strong></figcaption></figure>`;
     }
 
-    function updatePhotos() {
-      const photoPanel = $('#photo-panel');
-      const photoSupport = $('#photo-support');
-      const {figure} = scenes[state.chapter];
-      const key = figure==='local' ? localVisuals[state.local] : figure==='si' ? (state.unit==='mass' ? 'mass' : 'light') : figure;
-      const support = key==='mass' ? ['water','oldMass'] : key==='ropes' && state.played ? ['clothing'] : [];
-      if (photoPanel.dataset.current!==key) {
-        photoPanel.dataset.current = key;
-        photoPanel.innerHTML = photoMarkup(key);
-      }
-      const supportKey = support.join('/');
-      if (photoSupport.dataset.current!==supportKey) {
-        photoSupport.dataset.current = supportKey;
-        photoSupport.hidden = !support.length;
-        photoSupport.innerHTML = support.map(item=>photoMarkup(item,'support-shot')).join('');
-      }
-    }
     const localTopics = [
       { label:'世界の単位', text:'メートル法が広まる前には、フランスの「ピエ」、イギリスの「ヤード」や「フィート」、日本の「尺」や「間」などが使われていました。フランスの中でも、地域や、何を測るかによって使う単位がちがいました。', prompt:'遠くの人と長さを伝え合うとき、「いくつ分」の数だけで伝わるかな？', result:'相手と同じ基準を使えば、遠くにいても、測った長さを数と単位で伝えられます。' },
       { label:'日本の地域差', text:'日本にも、同じ名前で大きさがちがう例があります。畳の「1畳」をならべてみよう。これは今も見られる、畳の寸法の例です。', prompt:'左は京間（きょうま）。右は江戸間（えどま）。「1畳」と聞くだけで、たて・よこが決まるかな？', result:'長い辺をくらべると、京間は約191 cm、江戸間は約176 cm。同じ「1畳」でも、この例では約15 cmちがいます。長さを cm でも伝えれば、部屋や家具の寸法をくらべられます。', button:'長い辺を cm で見る' },
@@ -200,15 +287,15 @@
           const places = [['フランス','ピエ'],['イギリス','ヤード・フィート'],['日本','尺・間']];
           return `<path d="M101 190H459" stroke="#6295a9" stroke-width="2" stroke-dasharray="5 6"/>${places.map(([place,unit],i)=>{
             const x=13+i*181;
-            return `<rect x="${x}" y="57" width="172" height="111" rx="13" fill="#214e67" stroke="#80acbd" stroke-width="2"/>
-              <text x="${x+86}" y="106" text-anchor="middle" font-size="22">${place}</text><text x="${x+86}" y="139" text-anchor="middle" font-size="20" fill="#8af1d0">${unit}</text><circle cx="${x+86}" cy="190" r="6" fill="#fbd180"/>`;
+            return `<g class="scene-card" style="--delay:${i*.18}s"><rect x="${x}" y="57" width="172" height="111" rx="13" fill="#214e67" stroke="#80acbd" stroke-width="2"/>
+              <text x="${x+86}" y="106" text-anchor="middle" font-size="22">${place}</text><text x="${x+86}" y="139" text-anchor="middle" font-size="20" fill="#8af1d0">${unit}</text><circle cx="${x+86}" cy="190" r="6" fill="#fbd180"/></g>`;
           }).join('')}<text x="280" y="233" text-anchor="middle" font-size="24" font-weight="800">自分たちの単位で 測る</text>`;
         }
         if (state.local===1) {
           return [[82,191,'京間'],[325,176,'江戸間']].map(([x,length,label])=>`<text x="${x+length*.45}" y="39" text-anchor="middle" font-size="24">${label}</text>
             <rect x="${x}" y="63" width="${length*.9}" height="${length*.45}" rx="3" fill="#bfc47b" stroke="#e8e3ad" stroke-width="3"/>
             <path d="M${x+7} 63V${63+length*.45} M${x+length*.9-7} 63V${63+length*.45}" stroke="#344b45" stroke-width="5"/>
-            <text x="${x+length*.45}" y="194" text-anchor="middle" font-size="23">1 畳</text>${state.played ? `<text x="${x+length*.45}" y="233" text-anchor="middle" font-size="22" fill="#8af1d0">約 ${length} cm</text>` : ''}`).join('');
+            <text x="${x+length*.45}" y="194" text-anchor="middle" font-size="23">1 畳</text>${state.played ? `<text class="comparison-label" x="${x+length*.45}" y="233" text-anchor="middle" font-size="22" fill="#8af1d0">約 ${length} cm</text>` : ''}`).join('');
         }
         const survey = state.local===2;
         const lengths = survey ? (state.played ? [6.3,6.3] : [6,6.5]) : [90,75];
@@ -224,7 +311,7 @@
           const rod = survey && state.played ? `class="common-rod" style="--rod-ratio:${(i===0 ? 6 : 6.5)/6.3}"` : '';
           return `<text x="64" y="${y-24}" font-size="22" font-weight="700">${survey ? `村 ${i===0?'A':'B'}` : `店 ${i===0?'A':'B'}`}</text><path ${rod} d="M65 ${y}h${width}" stroke="${color}" stroke-width="13" stroke-linecap="round"/>
             ${survey ? '' : `<path d="M${65+width/3} ${y-9}v18 M${65+width*2/3} ${y-9}v18" stroke="#15334b" stroke-width="2"/>`}
-            <text class="${state.played ? 'common-ruler' : ''}" x="64" y="${y+35}" font-size="24" font-weight="700" fill="${color}">${label}</text>`;
+            <text class="${state.played ? 'comparison-label' : ''}" x="64" y="${y+35}" font-size="24" font-weight="700" fill="${color}">${label}</text>`;
         }).join('')+guides+ruler;
       },
       earth: () => `<circle cx="148" cy="139" r="102" fill="#173e60" stroke="#b0d9ea" stroke-width="2"/>
@@ -241,8 +328,8 @@
       artifact: () => `<rect x="47" y="72" width="466" height="61" rx="10" fill="#aac8d2" stroke="#d6e7ea" stroke-width="3"/>
         <path d="M61 91H500 M61 112H500" stroke="#789ca7" stroke-width="2"/>
         <path d="M112 85V120 M448 85V120" stroke="#153b56" stroke-width="5"/>
-        <path d="M112 53V70 M448 53V70 M112 56H448" stroke="#8af1d0" stroke-width="3"/>
-        <text x="280" y="44" text-anchor="middle" font-size="23" font-weight="800">2本の線の間が 1 m</text>
+        <g class="measurement-result" style="--reveal-delay:1s"><path d="M112 53V70 M448 53V70 M112 56H448" stroke="#8af1d0" stroke-width="3"/>
+        <text x="280" y="44" text-anchor="middle" font-size="23" font-weight="800">2本の線の間が 1 m</text></g>
         <path d="M127 188H433" stroke="#6facbe" stroke-width="3" stroke-dasharray="8 8"/>
         <g class="dispatch"><rect x="113" y="177" width="28" height="22" rx="3" fill="#fbd180" stroke="#a86528" stroke-width="2"/><path d="M125 177V199" stroke="#a86528" stroke-width="2"/></g>
         <text x="127" y="238" text-anchor="middle" font-size="21">フランス</text><text x="433" y="238" text-anchor="middle" font-size="21">日本</text>`,
@@ -252,9 +339,9 @@
         return `<path d="M45 129H514" stroke="#77a6ba" stroke-dasharray="5 6"/>
           <path d="${wave}" fill="none" stroke="#d5a859" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
           ${Array.from({length:state.waves},(_,i)=>`<path class="wave-highlight" style="--reveal-delay:${i*.10}s" pathLength="1" d="M${64+i*108} 129c18 -63 36 -63 54 0s36 63 54 0" fill="none" stroke="#fbd180" stroke-width="5" stroke-linecap="round"/>`).join('')}
-          <path d="M64 184V217 M${end} 184V217 M64 205H${end}" fill="none" stroke="#8af1d0" stroke-width="3"/>
+          ${state.waves ? `<path class="wave-bracket" d="M64 184V217 M${end} 184V217 M64 205H${end}" fill="none" stroke="#8af1d0" stroke-width="3"/>` : ''}
           ${Array.from({length:state.waves+1},(_,i)=>`<path d="M${64+i*108} 134V180" stroke="#5999aa" stroke-width="1.5" stroke-dasharray="4 4"/>`).join('')}
-          <text x="280" y="250" text-anchor="middle" font-size="22">光の波　${state.waves} 波長ぶん</text>
+          ${state.waves ? `<text class="wave-measure" x="280" y="250" text-anchor="middle" font-size="22">光の波　${state.waves} 波長ぶん</text>` : ''}
           <text x="280" y="38" text-anchor="middle" font-size="18">同じ形が1回くり返す長さが「波長」</text>`;
       },
       light: () => `<rect x="45" y="66" width="470" height="143" rx="15" fill="#143a54" stroke="#72a5ba" stroke-width="2"/>
@@ -264,11 +351,10 @@
         <circle class="pulse" cx="64" cy="139" r="10" fill="#fbd180" stroke="#fff5d2" stroke-width="3"/>
         <text x="64" y="249" text-anchor="middle" font-size="18">出発</text><g class="measurement-result"><text x="496" y="249" text-anchor="middle" font-size="24" font-weight="800">1 m</text><text x="280" y="183" text-anchor="middle" font-size="18" fill="#8af1d0">1 / 299 792 458 秒</text></g>`,
       si: state => state.unit==='length' ? `${figures.light()}<text x="280" y="244" text-anchor="middle" font-size="18" fill="#8af1d0">真空中の光の速さ</text>` :
-        `<path d="M63 103L98 84H135L100 103Z M63 103H100V145H63Z M100 103L135 84V126L100 145Z" fill="#70c5e9" stroke="#c0eafa" stroke-width="2"/>
-        <ellipse cx="280" cy="142" rx="48" ry="15" fill="#8dabb8"/><path d="M232 96V142Q280 172 328 142V96Z" fill="#9ab5c0"/><ellipse cx="280" cy="96" rx="48" ry="15" fill="#d2e4e8"/>
-        <circle cx="454" cy="118" r="39" fill="#1e6d6e" stroke="#8af1d0" stroke-width="3"/><text x="454" y="131" font-size="43" text-anchor="middle" font-family="serif">h</text>
-        <path d="M150 119H212 M348 119H396" stroke="#8af1d0" stroke-width="3" stroke-dasharray="4 6"/>
-        <g font-size="21" text-anchor="middle"><text x="100" y="211">水</text><text x="280" y="211">金属のおもり</text><text x="454" y="211">自然の定数</text></g>`,
+        `<g class="mass-step"><path d="M63 103L98 84H135L100 103Z M63 103H100V145H63Z M100 103L135 84V126L100 145Z" fill="#70c5e9" stroke="#c0eafa" stroke-width="2"/><text x="100" y="211" text-anchor="middle" font-size="21">水</text></g>
+        <g class="mass-step" style="--delay:.5s"><ellipse cx="280" cy="142" rx="48" ry="15" fill="#8dabb8"/><path d="M232 96V142Q280 172 328 142V96Z" fill="#9ab5c0"/><ellipse cx="280" cy="96" rx="48" ry="15" fill="#d2e4e8"/><path d="M150 119H212" stroke="#8af1d0" stroke-width="3" stroke-dasharray="4 6"/><text x="280" y="211" text-anchor="middle" font-size="21">金属のおもり</text></g>
+        <g class="mass-step" style="--delay:1.05s"><circle cx="454" cy="118" r="39" fill="#1e6d6e" stroke="#8af1d0" stroke-width="3"/><text x="454" y="131" font-size="43" text-anchor="middle" font-family="serif">h</text>
+        <path d="M348 119H396" stroke="#8af1d0" stroke-width="3" stroke-dasharray="4 6"/><text x="454" y="211" text-anchor="middle" font-size="21">自然の定数</text></g>`,
     };
 
     const scenes = [
@@ -285,64 +371,188 @@
       { prompt:'1960年と1983年では、光の何を使った？', choices:['どちらも光の色だけ','1960年は光の波長、1983年は真空中の光の速さ','1960年は光の速さ、1983年は光の波長'], answer:1, hint:'古いほうの図では、光の波のくり返しを数えたよ。', reason:'1960年は波のくり返しの長さ。1983年からは、光が決まった時間で進む長さです。' },
       { prompt:'基準が変わるたびに、身の回りの 1 m はどうなった？', choices:['以前の半分になった','別の単位の名前になった','同じ大きさを保つように、新しい基準へ引きついだ'], answer:2, hint:'家にある1 mのものさしは、決まりが変わったあともそのまま使えたかな？', reason:'以前と同じ大きさを受けつぎながら、より正確に確かめられるように変えてきました。' },
     ];
+
+    const slides = [
+      { chapter:0, local:0, title:'世界では、ちがう単位を使っていた', question:'「いくつ分」の数だけで、遠くの人に長さが伝わるかな？', answer:'国や地域によって、使う単位とその大きさがちがいました。' },
+      { chapter:0, local:1, title:'同じ「1畳」でも、長さがちがう', question:'京間と江戸間。どちらも「1畳」だけど、長さは同じかな？', answer:'長い辺は、京間が約191 cm、江戸間が約176 cm。約15 cmの差があります。' },
+      { chapter:0, local:2, title:'太閤検地で、田畑を測る基準をそろえる', question:'「1間」と書いても、村ごとにさおの長さがちがったら？', answer:'さおを6尺3寸で1間にそろえ、村をこえて田畑の広さをくらべやすくしました。', action:'さおを もう一度くらべる' },
+      { chapter:0, local:3, title:'単位が同じなら、遠くの店にも伝わる', question:'どちらの店にも「ものさし3本分」と注文すると？', answer:'店Aは90 cm、店Bは75 cm。「90 cm」と頼めば同じ長さが届きます。', action:'ひもを もう一度くらべる' },
+      { chapter:1, question:'北極から赤道まで、どこをたどったのかな？', answer:'地表を北極から赤道まで。その長さの1000万分の1を1 mとする案です。' },
+      { chapter:2, question:'金属のものさしの、どこからどこまでが1 m？', answer:'2本の線の間が1 m。共通の原器とくらべた原器が、日本にも届きました。' },
+      { chapter:3, question:'光の波の、同じ形が1回くり返す長さを見よう。', answer:'決まった光の波長を1 650 763.73倍した長さが、当時の1 mです。', action:'波長を1つ ふやす' },
+      { chapter:4, question:'真空の中で、光はどのくらいの時間で1 m進むかな？', answer:'光が真空中で、1秒の299 792 458分の1の時間に進む長さが1 mです。' },
+      { chapter:5, unit:'length', title:'今の1 mも、光の速さで決まる', question:'2019年に定義の書き方が変わると、1 mの長さはどうなる？', answer:'光の速さを使う考え方も、1 mの大きさも、引きつがれました。' },
+      { chapter:5, unit:'mass', title:'今の1 kgも、自然の決まりで定める', question:'重さをくらべる基準は、水から、どのように変わったのかな？', answer:'水、金属のおもりをへて、今は自然の決まり「プランク定数」を使います。' },
+    ];
     const state = { chapter:0, local:0, played:false, waves:1, unit:'length', question:0, attempt:null };
     const control = (action,label,attr='') => `<button type="button" data-action="${action}" ${attr}>${label}</button>`;
     const press = enabled => `aria-pressed="${enabled}"`;
+    const presentation = $('#presentation');
+    const transport = $('#transport');
+    const play = $('[data-action="autoplay"]');
+    const progress = $('#scene-progress');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const demoStart = 2500;
+    const captionStart = 4750;
+    const slideDuration = 11000;
+    let slideIndex = 0;
+    let elapsed = 0;
+    let lastTick = null;
+    let frame = 0;
+    let autoplay = false;
+    let paused = false;
+    let navigation = 0;
+    let leaving = false;
+    let entered = false;
 
     function paintFigure() {
       const scene = scenes[state.chapter];
-      $('#scene-figure').innerHTML = `<svg viewBox="0 0 560 270" fill="white" aria-hidden="true">
+      const container = $('#scene-figure');
+      container.dataset.demo = String(state.played);
+      container.innerHTML = `<svg viewBox="0 0 560 270" fill="white" aria-hidden="true">
         <defs><pattern id="measurement-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#6eb0c8" stroke-opacity=".13" stroke-width="1" fill="none"/></pattern></defs>
         <rect width="560" height="270" fill="url(#measurement-grid)"/>${figures[scene.figure](state)}</svg>`;
     }
 
-    function paintSceneText() {
-      const scene = scenes[state.chapter];
-      const result = $('#scene-result');
-      if (scene.figure==='local') {
-        result.textContent = state.played || state.local===0 ? localTopics[state.local].result : '';
-      } else if (scene.figure==='wave') {
-        result.textContent = `${state.waves}波長ぶんが緑色の線の長さ。1960年の決まりでは、真空中で、この決まった光の波長を 1 650 763.73 倍した長さが 1 m でした。`;
-      } else if (scene.figure==='si') {
-        result.innerHTML = state.unit==='length' ? '<strong>長さ m。</strong> 真空中の光の速さを、1秒あたり 299 792 458 m と定めています。2019年に定義の書き方が変わっても、光の速さを使う考え方と 1 m の大きさは受けつがれました。'
-          : '<strong>質量 kg。</strong> 1795年のグラムの規定は氷がとける温度（0 ℃）の純水が基準。1799年のキログラム原器は約4 ℃の純水 1 L の質量をもとに作られました。金属製の原器の時代をへて、2019年からは自然の決まりを表す「プランク<ruby>定数<rt>ていすう</rt></ruby>」の値を固定して 1 kg を決めています。';
+    function applyDemo() {
+      const figure = scenes[state.chapter].figure;
+      state.played = true;
+      if (figure === 'wave' && state.waves === 0) state.waves = 1;
+      $('#scene-figure').dataset.demo = 'true';
+      if (figure === 'wave' || (figure === 'local' && state.local !== 0)) {
+        paintFigure();
+      }
+      if (figure === 'wave') $('[data-action="wave"]').disabled = false;
+    }
+
+    function updateTransport() {
+      $('[data-action="previous"]').disabled = slideIndex===0;
+      $('[data-action="next"]').disabled = slideIndex===slides.length-1;
+      play.textContent = autoplay ? 'Ⅱ 一時停止' : elapsed>=slideDuration && slideIndex===slides.length-1 ? '↻ 最初から' : paused ? '▶ 再開' : '▶ 自動再生';
+      $('#slide-count').textContent = `${slideIndex+1} / ${slides.length}`;
+      progress.value = elapsed / slideDuration;
+    }
+
+    function tick(time) {
+      frame = 0;
+      if (paused || leaving || document.hidden) return;
+      if (lastTick !== null) elapsed = Math.min(slideDuration,elapsed + time - lastTick);
+      lastTick = time;
+      if (!state.played && elapsed >= demoStart) applyDemo();
+      if (elapsed >= captionStart && !$('.slide').classList.contains('is-resolved')) {
+        $('.slide').classList.add('is-resolved');
+        $('.slide-caption .question').setAttribute('aria-hidden','true');
+        $('.slide-caption .answer').removeAttribute('aria-hidden');
+        $('.slide-caption [role="status"]').textContent = slides[slideIndex].answer;
+      }
+      progress.value = elapsed / slideDuration;
+      if (elapsed < slideDuration) {
+        frame = requestAnimationFrame(tick);
+      } else if (autoplay && slideIndex < slides.length-1) {
+        showSlide(slideIndex+1, false);
       } else {
-        result.textContent = state.played ? scene.result : '';
+        autoplay = false;
+        updateTransport();
       }
     }
 
-    function updateExhibit() {
+    function runClock() {
+      cancelAnimationFrame(frame);
+      lastTick = null;
+      frame = paused || leaving || document.hidden ? 0 : requestAnimationFrame(tick);
+    }
+
+    function paintReading(slide, topic) {
+      const scene = scenes[slide.chapter];
+      const extra = slide.chapter===5 ? (slide.unit==='length'
+        ? '真空中の光の速さを、1秒あたり 299 792 458 m と定めています。2019年に定義の書き方が変わっても、1 m の大きさは引きつがれました。'
+        : '1795年のグラムの規定は、氷がとける温度（0 ℃）の純水が基準でした。1799年のキログラム原器は、約4 ℃の純水 1 L の質量をもとに作られました。2019年からは「プランク<ruby>定数<rt>ていすう</rt></ruby>」の値を固定して 1 kg を決めています。')
+        : slide.chapter===3 ? '1960年の決まりでは、真空中でこの波長を 1 650 763.73 倍した長さが 1 m でした。' : topic.result;
+      const support = slide.unit==='mass' ? ['water','oldMass'] : slide.local===3 ? ['clothing'] : [];
+      $('#slide-reading').innerHTML = `<p>${topic.text || scene.text}</p>${extra ? `<p>${extra}</p>` : ''}${support.length ? `<div class="photo-support">${support.map(item=>photoMarkup(item,'support-shot')).join('')}</div>` : ''}`;
+    }
+
+    async function showSlide(index, focus, replay = false) {
+      if (index < 0 || index >= slides.length) return;
+      const ownNavigation = ++navigation;
+      const direction = index < slideIndex ? -1 : 1;
+      const previous = $('.slide');
+      const animate = previous && !reducedMotion.matches;
+      leaving = true;
+      cancelAnimationFrame(frame);
+      if (animate && !replay) {
+        for (const motion of previous.getAnimations()) motion.cancel();
+        const exit = previous.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:`translateX(${-direction*22}px)`}],{duration:190,easing:'ease-in',fill:'forwards'});
+        await exit.finished.catch(()=>{});
+        if (ownNavigation !== navigation) return;
+      }
+      slideIndex = index;
+      const slide = slides[index];
+      Object.assign(state,{chapter:slide.chapter, local:slide.local ?? 0, played:false, waves:0, unit:slide.unit ?? 'length'});
       const scene = scenes[state.chapter];
-      $('#scene-figure').dataset.demo = String(state.played || (scene.figure==='si' && state.unit==='length'));
-      updatePhotos();
+      const topic = scene.figure === 'local' ? localTopics[state.local] : scene;
+      const visual = scene.figure==='local' ? localVisuals[state.local] : scene.figure==='si' ? (state.unit==='mass' ? 'mass' : 'light') : scene.figure;
+      exhibit.innerHTML = `<div class="slide">
+        <header class="exhibit-head"><p class="year">${scene.period}</p><h2 id="scene-title" tabindex="-1">${slide.title || scene.title}</h2></header>
+        <div class="work"><div class="photo-panel">${photoMarkup(visual)}</div><div class="interpret"><figure class="graphic"><div id="scene-figure"></div><figcaption>比べ方の図（実際の大きさ・速さとは異なります）</figcaption></figure>
+        ${slide.action ? control(scene.figure==='wave' ? 'wave' : 'replay',slide.action,`class="scene-action" ${scene.figure==='wave' ? 'disabled' : ''}`) : ''}</div></div>
+        <div class="slide-caption"><p class="question">${slide.question}</p><p class="answer" aria-hidden="true">${slide.answer}</p><span class="sr-only" role="status"></span></div>
+      </div>`;
       paintFigure();
-      paintSceneText();
-      if (scene.figure==='wave') {
-        $('[data-action="wave-down"]').disabled = state.waves<=1;
-        $('[data-action="wave-up"]').disabled = state.waves>=4;
+      paintReading(slide,topic);
+      elapsed = replay ? demoStart - 650 : 0;
+      paused = false;
+      leaving = false;
+      updateTransport();
+      document.querySelectorAll('[data-slide]').forEach((node,i)=>node.setAttribute('aria-current',index===i ? 'step' : 'false'));
+      if (!reducedMotion.matches) $('.slide').animate(
+        [{opacity:0,transform:replay ? 'scale(.985)' : `translateX(${(entered ? direction : 0)*24}px)`},{opacity:1,transform:'none'}],
+        {duration:replay ? 280 : 420,easing:'cubic-bezier(.22,.65,.28,1)'}
+      );
+      entered = true;
+      if (focus) {
+        presentation.scrollIntoView({block:"nearest"});
+        $("#scene-title").focus({preventScroll:true});
       }
-      if (scene.figure==='si') {
-        for (const option of ['length','mass']) $(`[data-action="unit-${option}"]`).setAttribute('aria-pressed',String(state.unit===option));
-      }
+      if (replay) $('[data-action="replay"]')?.focus({preventScroll:true});
+      runClock();
     }
 
-    function showChapter(index, focus) {
-      state.chapter = index;
-      state.played = false;
-      const scene = scenes[index];
-      const topic = scene.figure==='local' ? localTopics[state.local] : scene;
-      const localTabs = scene.figure==='local' ? `<div class="row local-switch" role="group" aria-label="昔の基準を見くらべる">${localTopics.map(({label},i)=>control(`local-${i}`,label,press(state.local===i))).join('')}</div>` : '';
-      const controls = scene.figure==='wave' ? control('wave-down','1波長 へらす')+control('wave-up','1波長 ふやす','class="primary"')
-        : scene.figure==='si' ? control('unit-length','長さ m',press(state.unit==='length'))+control('unit-mass','質量 kg',press(state.unit==='mass'))
-        : topic.button ? control('play',topic.button,'class="primary"') : '';
-      exhibit.innerHTML = `<header class="exhibit-head"><p class="year">${scene.period}</p><h2 id="scene-title" tabindex="-1">${scene.title}</h2></header>${localTabs}
-        <div class="work"><div class="photo-panel" id="photo-panel"></div>
-        <section class="interpret">${topic.prompt ? `<p><strong>${topic.prompt}</strong></p>` : ''}<figure class="graphic"><div id="scene-figure"></div><figcaption>比べ方の図（実際の大きさ・速さとは異なります）</figcaption></figure>${controls ? `<div class="row">${controls}</div>` : ''}<p class="result" id="scene-result" role="status"></p><p>${topic.text}</p></section>
-        <div class="photo-support" id="photo-support" hidden></div></div>
-        <footer class="row exhibit-foot">${control('previous','前の時代',index===0 ? 'disabled' : '')}${index===scenes.length-1 ? control('to-quiz','たしかめ問題へ','class="primary"') : control('next','次の時代','class="primary"')}</footer>`;
-      document.querySelectorAll('[data-chapter]').forEach((node,i)=>node.setAttribute('aria-pressed',String(i===index)));
-      updateExhibit();
-      if (focus) $('#scene-title').focus();
+    function toggleAutoplay() {
+      if (autoplay) {
+        autoplay = false;
+        paused = true;
+        $('.slide').classList.add('is-paused');
+      } else {
+        autoplay = true;
+        paused = false;
+        $('.slide').classList.remove('is-paused');
+        if (elapsed >= slideDuration && slideIndex===slides.length-1) return showSlide(0,false);
+      }
+      updateTransport();
+      runClock();
+    }
+
+    function moveSlide(direction) {
+      if (!leaving) showSlide(slideIndex+direction,false);
+    }
+
+    function addWavelength() {
+      if (leaving) return;
+      const previous = state.waves;
+      const from = getComputedStyle($('.wave-bracket')).d;
+      state.waves = state.waves===4 ? 1 : state.waves+1;
+      paintFigure();
+      const diagram = $('#scene-figure');
+      diagram.querySelectorAll('.wave-highlight').forEach((path,i)=>{
+        if (i<previous) path.classList.add('is-drawn');
+      });
+      if (!reducedMotion.matches) {
+        const bracket = $('.wave-bracket');
+        bracket.animate([{d:from},{d:getComputedStyle(bracket).d}],{duration:450,easing:'cubic-bezier(.22,.65,.28,1)'});
+      }
+      $('[data-action="wave"]').textContent = state.waves===4 ? '1波長に もどす' : '波長を1つ ふやす';
+      $('.slide-caption [role="status"]').textContent = `${state.waves} 波長ぶん`;
     }
 
     function showQuestion(focus) {
@@ -353,41 +563,63 @@
       if (focus) $('#quiz-prompt').focus();
     }
 
-    $('#timeline').querySelector('ol').innerHTML = scenes.map((scene,i)=>`<li><button type="button" data-chapter="${i}" ${press(i===0)}><span class="year">${scene.tabPeriod || scene.period}</span><span>${scene.label}</span></button></li>`).join('');
+
+    $('#timeline').querySelector('ol').innerHTML = slides.map((slide,i)=>{
+      const scene = scenes[slide.chapter];
+      const label = slide.chapter===0 ? localTopics[slide.local].label : slide.unit==='length' ? '今の 1 m' : slide.unit==='mass' ? '今の 1 kg' : scene.label;
+      return `<li><button type="button" data-slide="${i}"><span class="year">${scene.tabPeriod || scene.period}</span><span>${label}</span></button></li>`;
+    }).join('');
     $('#timeline').addEventListener('click', event => {
-      const target = event.target.closest('[data-chapter]');
-      if (target) showChapter(Number(target.dataset.chapter),true);
+      const target = event.target.closest('[data-slide]');
+      if (target) {
+        autoplay = false;
+        showSlide(Number(target.dataset.slide),true);
+      }
     });
     $('#ruby-switch').addEventListener('click', event => {
       const hidden = document.body.classList.toggle('hide-ruby');
       event.currentTarget.setAttribute('aria-pressed',String(!hidden));
     });
-    exhibit.addEventListener('click', event => {
+    transport.addEventListener('click', async event => {
       const target = event.target.closest('[data-action]');
       if (!target || target.disabled) return;
-      const action = target.dataset.action;
-      if (action==='previous' || action==='next') return showChapter(state.chapter+(action==='next' ? 1 : -1),true);
-      if (action.startsWith('local-')) {
-        state.local = Number(action.slice(6));
-        showChapter(state.chapter,false);
-        $(`[data-action="${action}"]`).focus();
-        return;
+      if (target.dataset.action==='previous') moveSlide(-1);
+      if (target.dataset.action==='next') moveSlide(1);
+      if (target.dataset.action==='autoplay') toggleAutoplay();
+      if (target.dataset.action==='fullscreen') {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await presentation.requestFullscreen();
+        } catch {
+          target.hidden = true;
+        }
       }
-      if (action==='to-quiz') {
-        $('#quiz-box').open = true;
-        return showQuestion(true);
+    });
+    exhibit.addEventListener('click', event => {
+      const target = event.target.closest('[data-action]');
+      if (!target || target.disabled || leaving) return;
+      if (target.dataset.action==='replay') showSlide(slideIndex,false,true);
+      if (target.dataset.action==='wave') addWavelength();
+    });
+    document.addEventListener('fullscreenchange',()=>{
+      $('[data-action="fullscreen"]').textContent = document.fullscreenElement===presentation ? '全画面を終了' : '⛶ 全画面';
+    });
+    document.addEventListener('visibilitychange',()=>{
+      $('.slide').classList.toggle('is-paused',paused || document.hidden);
+      runClock();
+    });
+    document.addEventListener('keydown',event=>{
+      if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+        || event.target.closest?.('input, textarea, select, [contenteditable], summary, a, dialog, [role="dialog"]')
+        || event.target.closest?.('button') && !presentation.contains(event.target)) return;
+      if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
+        event.preventDefault();
+        moveSlide(event.key==='ArrowRight' ? 1 : -1);
       }
-      if (action==='play') {
-        const local = scenes[state.chapter].figure==='local';
-        state.played = local ? !state.played : true;
-        target.textContent = local ? (state.played ? 'はじめの表示に もどす' : localTopics[state.local].button) : 'もう一度 見る';
-      } else if (action.startsWith('wave-')) {
-        state.waves += action==='wave-up' ? 1 : -1;
-      } else if (action.startsWith('unit-')) {
-        state.unit = action.slice(5);
+      if (event.code==='Space' && !event.target.closest?.('button')) {
+        event.preventDefault();
+        toggleAutoplay();
       }
-      updateExhibit();
-      if (target.disabled) $(`[data-action="${action==='wave-up' ? 'wave-down' : 'wave-up'}"]`).focus();
     });
 
     $('#quiz').addEventListener('click',event => {
@@ -409,7 +641,9 @@
       showQuestion(true);
     });
 
-    showChapter(0,false);
+    showSlide(0,false);
+    transport.hidden = false;
+    $("[data-action=fullscreen]").hidden = !document.fullscreenEnabled;
     showQuestion(false);
     $('#timeline').hidden = false;
     $('#quiz-box').hidden = false;
