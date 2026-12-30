@@ -240,7 +240,7 @@
       </ul></details>
     </div>
     <footer id="teacher-tools">
-<span data-edu-feedback="metric-history" data-edu-title="1メートルのものがたり" data-edu-version="20261205-2"></span>
+<span data-edu-feedback="metric-history" data-edu-title="1メートルのものがたり" data-edu-version="portfolio-review4-c9c6610fe" data-edu-teacher-review="portfolio-144"></span>
 </footer>
   </main>
   <script>
@@ -649,6 +649,16 @@
     $('#quiz-box').hidden = false;
     $('#ruby-switch').hidden = false;
   </script>
+<script data-edu-teacher-adapter>
+// edu-teacher-adapter:begin
+window.eduTeacherContext = () => {
+  const el = selector => document.querySelector(selector);
+  const step = el('[data-slide][aria-current=step]')?.dataset.slide;
+  const stepId = typeof step === "string" && /^(?:[0-9]|1[0-9]|20)$/.test(step) ? step : undefined;
+  return {state: "explanation", step: stepId};
+};
+// edu-teacher-adapter:end
+</script>
 <script type="module" data-edu-feedback-loader src="https://yggdrasilw-spec.github.io/sonohoka/edu-feedback/v1/feedback.mjs"></script>
 </body>
 </html>
